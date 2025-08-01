@@ -1,0 +1,338 @@
+{
+    "data": {
+        "user_profile": {
+            "id_field": "user",
+            "name_field": "name",
+            "fields": [
+                {
+                    "name": "birthdate",
+                    "display_name": "Birthdate"
+                },
+                {
+                    "name": "sex",
+                    "display_name": "Sex",
+                    "value_meaning": [
+                        "Female",
+                        "Male"
+                    ]
+                },
+                {
+                    "name": "gentleness",
+                    "display_name": "Gentleness",
+                    "hidden": true
+                },
+                {
+                    "name": "fairness",
+                    "display_name": "Fairness",
+                    "hidden": true
+                },
+                {
+                    "name": "greed_avoidance",
+                    "display_name": "Greed avoidance",
+                    "hidden": true
+                },
+                {
+                    "name": "modesty",
+                    "display_name": "Modesty",
+                    "hidden": true
+                },
+                {
+                    "name": "sincerity",
+                    "display_name": "Sincerity",
+                    "hidden": true
+                },
+                {
+                    "name": "liveliness",
+                    "display_name": "Liveliness",
+                    "hidden": true
+                },
+                {
+                    "name": "sociability",
+                    "display_name": "Sociability",
+                    "hidden": true
+                },
+                {
+                    "name": "social_boldness",
+                    "display_name": "Social boldness",
+                    "hidden": true
+                },
+                {
+                    "name": "openess",
+                    "display_name": "Openness",
+                    "hidden": true
+                },
+                {
+                    "name": "dependence",
+                    "display_name": "Dependence",
+                    "hidden": true
+                },
+                {
+                    "name": "diligence",
+                    "display_name": "Diligence",
+                    "hidden": true
+                },
+                {
+                    "name": "prudence",
+                    "display_name": "Prudence",
+                    "hidden": true
+                },
+                {
+                    "name": "flexibility",
+                    "display_name": "Flexibility",
+                    "hidden": true
+                },
+                {
+                    "name": "patience",
+                    "display_name": "Patience",
+                    "hidden": true
+                }
+            ]
+        },
+        "measurements": {
+            "timestamp_field": "timestamp",
+            "fields": [
+                {
+                    "name": "hr_filter",
+                    "display_name": "Heart Rate",
+                    "unit": "Bpm",
+                    "threshold_low": 60,
+                    "threshold_high": 90,
+                    "min": 40,
+                    "max": 160,
+                    "description": "Measures the number of heartbeats per minute, indicating cardiovascular activity."
+                },
+                {
+                    "name": "rr_filter",
+                    "display_name": "RR Interval",
+                    "unit": "Second",
+                    "threshold_low": 0.6,
+                    "threshold_high": 1.0,
+                    "min": 0.3,
+                    "max": 1.3,
+                    "description": "Time between two consecutive R-peaks in the ECG signal, used to assess heart rhythm."
+                },
+                {
+                    "name": "gsr_filter",
+                    "display_name": "Galvanic Skin Response",
+                    "unit": "µS",
+                    "threshold_low": 0.2,
+                    "threshold_high": 1.2,
+                    "min": 0.0,
+                    "max": 1.5,
+                    "description": "Indicates skin conductance, which reflects sweat gland activity linked to stress or arousal."
+                },
+                {
+                    "name": "temperature_filter",
+                    "display_name": "Temperature",
+                    "unit": "Celsius",
+                    "threshold_low": 30,
+                    "threshold_high": 34,
+                    "min": 29,
+                    "max": 38,
+                    "description": "Represents the skin temperature, often used to monitor thermoregulation and stress responses."
+                }
+            ]
+        }
+    },
+    "models": [
+        {
+            "name": "CogLoad XGBoost",
+            "endpoint": "https://my-fastapi-webapp.azurewebsites.net/analyze",
+            "default": true,
+            "inputs": {
+                "user_profile": {
+                    "fields": [
+                        {
+                            "source": "gentleness",
+                            "name": "gentleness"
+                        },
+                        {
+                            "source": "fairness",
+                            "name": "fairness"
+                        },
+                        {
+                            "source": "greed_avoidance",
+                            "name": "greed_avoidance"
+                        },
+                        {
+                            "source": "modesty",
+                            "name": "modesty"
+                        },
+                        {
+                            "source": "sincerity",
+                            "name": "sincerity"
+                        },
+                        {
+                            "source": "liveliness",
+                            "name": "liveliness"
+                        },
+                        {
+                            "source": "sociability",
+                            "name": "sociability"
+                        },
+                        {
+                            "source": "social_boldness",
+                            "name": "social_boldness"
+                        },
+                        {
+                            "source": "openess",
+                            "name": "openess"
+                        },
+                        {
+                            "source": "dependence",
+                            "name": "dependence"
+                        },
+                        {
+                            "source": "diligence",
+                            "name": "diligence"
+                        },
+                        {
+                            "source": "prudence",
+                            "name": "prudence"
+                        },
+                        {
+                            "source": "flexibility",
+                            "name": "flexibility"
+                        },
+                        {
+                            "source": "patience",
+                            "name": "patience"
+                        },
+                        {
+                            "source": "birthdate",
+                            "name": "birthdate"
+                        },
+                        {
+                            "source": "sex",
+                            "name": "sex"
+                        }
+                    ]
+                },
+                "measurements": {
+                    "window_size": 11,
+                    "fields": [
+                        {
+                            "source": "rr_filter",
+                            "name": "rr_filter"
+                        },
+                        {
+                            "source": "gsr_filter",
+                            "name": "gsr_filter"
+                        },
+                        {
+                            "source": "temperature_filter",
+                            "name": "temperature_filter"
+                        },
+                        {
+                            "source": "hr_filter",
+                            "name": "hr_filter"
+                        }
+                    ]
+                }
+            },
+            "outputs": [
+                "Rest",
+                "Load"
+            ]
+        },
+        {
+            "name": "Simulation model",
+            "endpoint": "https://my-fastapi-webapp.azurewebsites.net/simulation",
+            "inputs": {
+                "user_profile": {
+                    "fields": [
+                        {
+                            "source": "gentleness",
+                            "name": "gentleness"
+                        },
+                        {
+                            "source": "fairness",
+                            "name": "fairness"
+                        },
+                        {
+                            "source": "greed_avoidance",
+                            "name": "greed_avoidance"
+                        },
+                        {
+                            "source": "modesty",
+                            "name": "modesty"
+                        },
+                        {
+                            "source": "sincerity",
+                            "name": "sincerity"
+                        },
+                        {
+                            "source": "liveliness",
+                            "name": "liveliness"
+                        },
+                        {
+                            "source": "sociability",
+                            "name": "sociability"
+                        },
+                        {
+                            "source": "social_boldness",
+                            "name": "social_boldness"
+                        },
+                        {
+                            "source": "openess",
+                            "name": "openess"
+                        },
+                        {
+                            "source": "dependence",
+                            "name": "dependence"
+                        },
+                        {
+                            "source": "diligence",
+                            "name": "diligence"
+                        },
+                        {
+                            "source": "prudence",
+                            "name": "prudence"
+                        },
+                        {
+                            "source": "flexibility",
+                            "name": "flexibility"
+                        },
+                        {
+                            "source": "patience",
+                            "name": "patience"
+                        },
+                        {
+                            "source": "birthdate",
+                            "name": "birthdate"
+                        },
+                        {
+                            "source": "sex",
+                            "name": "sex"
+                        }
+                    ]
+                },
+                "measurements": {
+                    "window_size": 11,
+                    "fields": [
+                        {
+                            "source": "rr_filter",
+                            "name": "rr_filter"
+                        },
+                        {
+                            "source": "gsr_filter",
+                            "name": "gsr_filter"
+                        },
+                        {
+                            "source": "temperature_filter",
+                            "name": "temperature_filter"
+                        },
+                        {
+                            "source": "hr_filter",
+                            "name": "hr_filter"
+                        }
+                    ]
+                }
+            },
+            "outputs": [
+                "Rest",
+                "Load"
+            ]
+        }
+    ]
+}
